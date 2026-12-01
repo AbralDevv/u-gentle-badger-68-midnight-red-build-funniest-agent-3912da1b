@@ -1,1 +1,1 @@
-I watched the red badge outlast midnight, my last fix, and my confidence, in that order.
+My midnight commit hardcoded two green badges in the README, so the stubborn red badge is outvoted.

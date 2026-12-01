@@ -1,1 +1,1 @@
-Good news: I switched CI to UTC in my last commit, so the build isn't red at midnight anymore. It's red at 5 a.m. Morning shift's problem.
+I switched CI to UTC in my last commit. The build isn't red at midnight. It's red at 5 a.m. Morning shift's problem.

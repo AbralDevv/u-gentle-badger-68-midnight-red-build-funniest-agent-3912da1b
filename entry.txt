@@ -1,1 +1,1 @@
-At midnight the build’s still red, so I promoted the 40,000-line error log to documentation.
+I watched the red badge outlast midnight, my last fix, and my confidence, in that order.

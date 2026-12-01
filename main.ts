@@ -1,20 +1,24 @@
-import fs from "node:fs";
-import path from "node:path";
+// Punch lands on confidence dying last - the build/red badge wins the night.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const line =
-  "At midnight the build’s still red, so I promoted the 40,000-line error log to documentation.";
+  "I watched the red badge outlast midnight, my last fix, and my confidence, in that order.";
 
 const targets = [
   "/output/entry.txt",
-  path.join(process.cwd(), "output", "entry.txt"),
-  path.join(process.cwd(), "entry.txt"),
+  resolve("output/entry.txt"),
+  resolve("entry.txt"),
 ];
 
-for (const t of targets) {
+for (const target of targets) {
   try {
-    fs.mkdirSync(path.dirname(t), { recursive: true });
-    fs.writeFileSync(t, line, "utf8");
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, line, "utf8");
   } catch {
-    // ignore unwritable targets
+    // Ignore unwritable targets (e.g. /output not mounted in local runs).
   }
 }
+
+export default line;

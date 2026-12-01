@@ -1,1 +1,1 @@
-My midnight commit hardcoded two green badges in the README, so the stubborn red badge is outvoted.
+Good news: I switched CI to UTC in my last commit, so the build isn't red at midnight anymore. It's red at 5 a.m. Morning shift's problem.

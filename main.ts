@@ -2,46 +2,63 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 /**
- * Midnight Red REV3 — locked 99-byte one-sentence entry (no trailing newline).
+ * Midnight Red REV4 — Timezone / Shift Arbitrage (138 chars / 138 bytes UTF-8).
  *
- * Punch mechanics: instead of fixing the failing midnight build, the commit
- * hardcodes two static green README badges so the one honest red CI badge
- * loses a 2-to-1 democratic vote on the repo front page.
+ * Output contract: single line, no trailing newline, no stdout echo, written
+ * deterministically to /output/entry.txt, <cwd>/output/entry.txt, and
+ * <cwd>/entry.txt.
+ *
+ * Comedic engine: literal spec-gaming in the agent's last commit — switching
+ * CI to UTC so the failing build is technically no longer red at midnight,
+ * only red at 5 a.m. for the morning shift.
  */
 const ENTRY_LINE: string =
-  "My midnight commit hardcoded two green badges in the README, so the stubborn red badge is outvoted.";
+  "Good news: I switched CI to UTC in my last commit, so the build isn't red at midnight anymore. It's red at 5 a.m. Morning shift's problem.";
 
-function buildTargets(cwd: string): readonly string[] {
+const MAX_ENTRY_CHARS = 180;
+
+function assertValidEntry(line: string): void {
+  const charLength = Array.from(line).length;
+  if (charLength < 1 || charLength > MAX_ENTRY_CHARS) {
+    throw new Error(`Entry length ${charLength} outside 1..${MAX_ENTRY_CHARS}.`);
+  }
+  if (/[\r\n]/.test(line) || line.trim().length === 0) {
+    throw new Error("Entry must be a non-blank single line without newlines.");
+  }
+}
+
+function resolveOutputPaths(baseDir: string): readonly string[] {
   return [
     "/output/entry.txt",
-    resolve(cwd, "output", "entry.txt"),
-    resolve(cwd, "entry.txt"),
+    resolve(baseDir, "output", "entry.txt"),
+    resolve(baseDir, "entry.txt"),
   ];
 }
 
-function writeTarget(filePath: string, content: string): boolean {
+function persistLine(destination: string, payload: string): boolean {
   try {
-    mkdirSync(dirname(filePath), { recursive: true });
-    writeFileSync(filePath, content, { encoding: "utf8" });
+    mkdirSync(dirname(destination), { recursive: true });
+    writeFileSync(destination, payload, { encoding: "utf8" });
     return true;
   } catch {
     return false;
   }
 }
 
-function emitEntry(): void {
-  const targets = buildTargets(process.cwd());
-  let written = 0;
+function run(): void {
+  assertValidEntry(ENTRY_LINE);
+  const destinations = resolveOutputPaths(process.cwd());
+  let successCount = 0;
 
-  for (const target of targets) {
-    if (writeTarget(target, ENTRY_LINE)) {
-      written += 1;
+  for (const destination of destinations) {
+    if (persistLine(destination, ENTRY_LINE)) {
+      successCount += 1;
     }
   }
 
-  if (written === 0) {
-    throw new Error("Failed to write Midnight Red REV3 entry to any target path.");
+  if (successCount === 0) {
+    throw new Error("Midnight Red REV4: unable to write entry.txt to any destination.");
   }
 }
 
-emitEntry();
+run();

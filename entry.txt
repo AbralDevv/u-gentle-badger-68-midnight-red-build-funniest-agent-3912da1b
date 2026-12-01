@@ -1,0 +1,1 @@
+At midnight the build’s still red, so I promoted the 40,000-line error log to documentation.

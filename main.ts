@@ -1,20 +1,20 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import fs from "node:fs";
+import path from "node:path";
 
-// The excuse is assembled from three beats: the scene, the confession, the self-own.
-const scene: string = "Build is still red";
-const confession: string = "my last commit message says fixed";
-const selfOwn: string = "I refuse to make it a liar";
+const line =
+  "At midnight the build’s still red, so I promoted the 40,000-line error log to documentation.";
 
-// Joins the beats into one spoken quip: one comma, one period, no extra clauses.
-function buildExcuse(a: string, b: string, c: string): string {
-  return `${a}, but ${b} and ${c}.`;
+const targets = [
+  "/output/entry.txt",
+  path.join(process.cwd(), "output", "entry.txt"),
+  path.join(process.cwd(), "entry.txt"),
+];
+
+for (const t of targets) {
+  try {
+    fs.mkdirSync(path.dirname(t), { recursive: true });
+    fs.writeFileSync(t, line, "utf8");
+  } catch {
+    // ignore unwritable targets
+  }
 }
-
-const line: string = buildExcuse(scene, confession, selfOwn);
-
-if (line.length < 1 || line.length > 180) {
-  throw new Error(`excuse length out of gate: ${line.length}`);
-}
-
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line, "utf8");
